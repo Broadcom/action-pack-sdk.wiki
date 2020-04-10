@@ -32,6 +32,13 @@ public class CustomAction extends BaseAction {
     }
 }
 ```
+## Definition of input parameters
+Use the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionInputParam.java) to define specific fields of your class as input parameters. The annotation has several elements that enable you to define specific details:
+1. `name`<br>Defines the variable name of the prompt that will be generated for this input parameter. Per default the name of the field will be the variable name assigned to the prompt in the Automation Engine.
+2. `password`<br>Ensures that this field will be mapped to a password prompt in the Automation Engine. Furthermore the generated script will properly decrypt the password before passing it to your Java implementation.
+3. `cdaMapping`<br>Defines an ext-mapping for this particular variable that will be stored in a generated VARA object
+that is part of the generated action pack.
+
 ## Supported data types
 The SDK supports input- and output parameters of all primitive types, their wrapper classes, String, LocalDate, LocalTime, LocalDateTime and enumerations.
 
@@ -46,3 +53,41 @@ The SDK supports input- and output parameters of all primitive types, their wrap
 | `LocalTime`                                          | Time/Date    |                                           |
 | `LocalDateTime`                                      | Time/Date    |                                           |
 | `enum`                                               | Combobox     |                                           |
+
+## Support of custom data types
+Although it’s recommended to use the supported data types it’s not necessarily a limitation. In case you want to use a custom type you may create an adapter that converts the custom data type into a String and vice versa. In this example we defined an input parameter of type `User`:
+```java
+@ActionInputParam
+@ActionParamAdapter(UserAdapter.class)
+User user;
+```
+The [@ActionParamAdapter](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionParamAdapter.java) annotation specifies the adapter that should be used in order to handle the input parameter of type User.
+```java
+public class UserAdapter extends ParamAdapter<User> {
+    @Override
+    public String convertToString(User value) {
+        String firstName = value.getUsername() != null ? value.getFirstName() : "";
+        String lastName = value.getPassword() != null ? value.getLastName() : "";
+        return "\"" + firstName + "\",\"" + lastName + "\"";
+    }
+
+    @Override
+    public User convertToType(String value) {
+        String[] attributeValues = value.split(",");
+        if (attributeValues.length == 2) {
+            String firstName = attributeValues[0];
+            String lastName = attributeValues[1];
+            if (firstName.length() >= 2 && firstName.startsWith("\"") &&
+                firstName.endsWith("\"")) {
+                firstName = firstName.substring(1, firstName.length() - 1);
+            }
+            if (lastName.length() >= 2 && lastName.startsWith("\"") &&
+                lastName.endsWith("\"")) {
+                lastName = lastName.substring(1, lastName.length() - 1);
+            }
+            return new User(firstName, lastName);
+        }
+        return null;
+    }
+}
+```
