@@ -11,7 +11,8 @@ public class CustomActionPack extends BaseActionPack {}
 ```
 # Implement an action
 Each action in your project must implement the [IAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/IAction.java) interface. It's highly recommended to achieve this by extending the [BaseAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/BaseAction.java) class that ensures the proper initialization of the approriate fields by evaluating the [@Action](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/Action.java) annotation.<br>
-You must override the `run()` method to implement the desired functionality. For the sake of simplicity input- and output parameters must be implemented as properly annotated fields. There’s no need to implement getters and setters since they won’t be considered by the underlying framework.
+You must override the `run()` method to implement the desired functionality. Use the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionInputParam.java)
+and [@ActionOutputParam](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionOutputParam.java) to mark certain fields of your class as input and output parameters. There’s no need to implement getters and setters since they won’t be considered by the underlying framework.
 ```java
 @Action(
     name = "HALLO_ACTION", 
