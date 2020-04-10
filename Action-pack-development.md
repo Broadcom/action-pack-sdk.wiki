@@ -38,7 +38,7 @@ The SDK supports input- and output parameters of all primitive types, their wrap
 | data type                                            | prompt type  | remark                                    |
 | :--------------------------------------------------- |:------------ |:----------------------------------------- |
 | `float`, `Float `                                    | Text Field   | input validation using regular expression | 
-| `byte`, `Bytet `, `short`, `Short`, `int`, `Integer `| Number       |                                           | 
+| `byte`, `Byte `, `short`, `Short`, `int`, `Integer `| Number       |                                           | 
 | `boolean`, `Boolean `                                | Combobox     |                                           | 
 | `long`, `Long`                                       | Text Field   | input validation using regular expression |
 | `String`                                             | Text Field   | may be defined as password field          | 
