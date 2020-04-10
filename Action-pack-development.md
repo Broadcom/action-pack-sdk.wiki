@@ -32,3 +32,17 @@ public class CustomAction extends BaseAction {
     }
 }
 ```
+## Supported data types
+The SDK supports input- and output parameters of all primitive types, their wrapper classes, String, LocalDate, LocalTime, LocalDateTime and enumerations.
+
+| data type                                            | prompt type  | remark                                    |
+| :--------------------------------------------------- |:------------ |:----------------------------------------- |
+| `float`, `Float `                                    | Text Field   | input validation using regular expression | 
+| `byte`, `Bytet `, `short`, `Short`, `int`, `Integer `| Number       |                                           | 
+| `boolean`, `Boolean `                                | Combobox     |                                           | 
+| `long`, `Long`                                       | Text Field   | input validation using regular expression |
+| `String`                                             | Text Field   | may be defined as password field          | 
+| `LocalDate `                                         | Time/Date    |                                           |
+| `LocalTime`                                          | Time/Date    |                                           |
+| `LocalDateTime`                                      | Time/Date    |                                           |
+| `enum`                                               | Combobox     |                                           |
