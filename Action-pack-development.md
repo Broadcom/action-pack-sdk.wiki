@@ -7,7 +7,20 @@ There must be at least one class in your project that implements the [IActionPac
     category = "Custom Actions",
     company = "myCompany",
 )
-public class CustomActionPack extends BaseActionPack {}
+## Add CDA Custom Types to an Action Pack
+Automic Continuous Delivery Automation (CDA) has a flexible domain model that allows you to configure the entities according to your needs. You can create custom types for many main types such as deployment packages, environments, components, applications, and so on. You can create Custom Types, save them as XML files and add them asresources to the src/main/resources folder of your action pack project. Use the [@CustomType](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/CustomType.java) annotation in your ActionPack implementation to package a specific resource as Custom Type to your Action Pack.
+```java
+@ActionPack(
+	name = "PCK.CUSTOM_SIMPLE", 
+	title = "My first Java action pack",
+	category = "Custom Actions",
+	company = "Broadcom",
+	homepage = "http://www.broadcom.com"	
+)
+@CustomType(filename = "MyCustomType.xml", type = MainType.APPLICATION)
+public class CustomActionPack extends BaseActionPack {
+
+}
 ```
 # Implement an action
 Each action in your project must implement the [IAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/IAction.java) interface. It's highly recommended to achieve this by extending the [BaseAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/BaseAction.java) class that ensures the proper initialization of the approriate fields by evaluating the [@Action](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/Action.java) annotation.<br>
