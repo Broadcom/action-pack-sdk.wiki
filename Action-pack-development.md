@@ -106,3 +106,27 @@ public class UserAdapter extends ParamAdapter<User> {
     }
 }
 ```
+## Leveraging inheritance
+Many of your actions may have several input parameters in common. Instead of defining the same input parameters over and over again you can create an abstract class that defines these parameters and use this class as the new base class for your action implementations.
+```java
+public abstract class BaseCustomAction extends BaseAction {
+ 
+    @ActionInputParam
+    String yourname; 
+}
+
+@Action(
+    name = "HALLO_ACTION", 
+    title = "Say Hallo action",
+)
+public class CustomAction extends BaseCustomAction {
+ 
+    @ActionOutputParam
+    String greeting;
+  
+    @Override
+    public void run() {
+        greeting = yourname != null ? "Hallo " + yourname : "What's your name?";
+    }
+}
+```
