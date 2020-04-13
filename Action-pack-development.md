@@ -114,7 +114,9 @@ public abstract class BaseCustomAction extends BaseAction {
     @ActionInputParam
     String yourname; 
 }
-
+```
+It's important to define the new base class as abstract in order to prevent the generation of an action using the Action Pack Development Kit.
+```java
 @Action(
     name = "HALLO_ACTION", 
     title = "Say Hallo action",
@@ -130,3 +132,4 @@ public class CustomAction extends BaseCustomAction {
     }
 }
 ```
+The generated action refers to a shared PromptSet that was generated for the input parameter that was defined in the new base class `BaseCustomAction`. Every action that `BaseCustomAction `extends refers to this shared PromptSet in the generated action package.
