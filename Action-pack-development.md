@@ -125,6 +125,7 @@ public class CustomAction extends BaseCustomAction {
     }
 }
 ```
+Please note that your project's pom needs to be adjusuted in case your project contains multiple action packs. The `exec-maven-plugin` will require an additional argument that specifies the action pack that should be experted as part of the build.
 ## Leveraging inheritance
 Many of your actions may have several input parameters in common. Instead of defining the same input parameters over and over again you can create an abstract class that defines these parameters and use this class as the new base class for your action implementations.
 ```java
