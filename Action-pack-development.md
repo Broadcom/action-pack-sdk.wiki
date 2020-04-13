@@ -25,9 +25,9 @@ public class CustomActionPack extends BaseActionPack {
 }
 ```
 The [@CustomType](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/CustomType.java) annotation provides additional optional elements that can be useful:
-1. `name`<br>Specifies the name of the Custom Type. If you omit this element the name of the specified file will be considered as the name of the Custom Type.
-2. `version`<br>Allows you to specify the version of the Custom Type in case it's different that the version of your action pack. If you omit this element the version of your action pack will be considered as the version of the Custom Type.
-3. `order`<br>In some cases it's needed to define in which order the Custom Types of the action pack will be loaded. Simply specify a number greater tha zero in order to define the order.
+1. `name`<br>Specifies the name of the Custom Type. If you omit this element the name of the specified file will be considered as the name of the custom type.
+2. `version`<br>Allows you to specify the version of the custom type in case it's different that the version of your action pack. If you omit this element the version of your action pack will be considered as the version of the custom type.
+3. `order`<br>In some cases it's needed to define in which order the custom types of the action pack will be loaded. Simply specify a number greater tha zero in order to define the order.
 # Implement an action
 Each action in your project must implement the [IAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/IAction.java) interface. It's highly recommended to achieve this by extending the [BaseAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/BaseAction.java) class that ensures the proper initialization of the approriate fields by evaluating the [@Action](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/Action.java) annotation.<br>
 You must override the `run()` method to implement the desired functionality. Use the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionInputParam.java)
