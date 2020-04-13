@@ -106,6 +106,25 @@ public class UserAdapter extends ParamAdapter<User> {
     }
 }
 ```
+## One vs. multiple action packs per project
+It's considered as best practice to implement one action pack per project. However, there might be use cases where it's beneficial to define multiple action packs within the same project. In this case the releationships between actions and action packs need to be specified using the [@ActionPacks](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionPacks.java) annotation in your action classes. The value element of the annotation may contain one or multiple entries separated by commas.
+```java
+@Action(
+    name = "HALLO_ACTION", 
+    title = "Say Hallo action",
+)
+@ActionPacks(CustomActionPack.class)
+public class CustomAction extends BaseCustomAction {
+ 
+    @ActionOutputParam
+    String greeting;
+  
+    @Override
+    public void run() {
+        greeting = yourname != null ? "Hallo " + yourname : "What's your name?";
+    }
+}
+```
 ## Leveraging inheritance
 Many of your actions may have several input parameters in common. Instead of defining the same input parameters over and over again you can create an abstract class that defines these parameters and use this class as the new base class for your action implementations.
 ```java
