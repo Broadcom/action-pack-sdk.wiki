@@ -11,7 +11,7 @@ public class CustomActionPack extends BaseActionPack {
 }
 ```
 ## Add CDA Custom Types to an action pack
-Automic Continuous Delivery Automation (CDA) has a flexible domain model that allows you to configure the entities according to your needs. You can create custom types for many main types such as deployment packages, environments, components, applications, and so on. You can create Custom Types, save them as XML files and add them asresources to the `src/main/resources` folder of your action pack project. Use the [@CustomType](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/CustomType.java) annotation in your ActionPack implementation to package a specific resource as Custom Type to your action pack.
+Automic Continuous Delivery Automation (CDA) has a flexible domain model that allows you to configure the entities according to your needs. You can create custom types for many main types such as deployment packages, environments, components, applications, and so on. You can create Custom Types, save them as XML files and add them as resources to the `src/main/resources` folder of your action pack project. Use the [@CustomType](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/CustomType.java) annotation in your ActionPack implementation to package a specific resource as Custom Type to your action pack.
 ```java
 @ActionPack(
 	name = "PCK.CUSTOM_SIMPLE", 
