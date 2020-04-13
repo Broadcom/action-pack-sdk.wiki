@@ -152,4 +152,4 @@ public class CustomAction extends BaseCustomAction {
     }
 }
 ```
-The generated action refers to a shared PromptSet that was generated for the input parameter that was defined in the new base class `BaseCustomAction`. Every action that `BaseCustomAction `extends refers to this shared PromptSet in the generated action package.
+The generated action refers to a shared PromptSet that was generated for the input parameter that was defined in the new base class `BaseCustomAction`. Every action that `BaseCustomAction` extends refers to this shared PromptSet in the generated action package.
