@@ -4,7 +4,7 @@ Use the [action-pack-archetype](https://github.com/Broadcom/action-pack-archetyp
 ```
 mvn archetype:generate -B -DarchetypeGroupId=com.broadcom 
                           -DarchetypeArtifactId=action-pack-archetype 
-                          -DarchetypeVersion=0.0.1 
+                          -DarchetypeVersion=0.0.4 
                           -DgroupId=com.broadcom 
                           -DartifactId=my-action-pack 
                           -Dversion=1.0-SNAPSHOT
