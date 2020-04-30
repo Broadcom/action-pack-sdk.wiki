@@ -57,6 +57,7 @@ Use the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-s
 2. `password`<br>Ensures that this field will be mapped to a password prompt in the Automation Engine. Furthermore the generated script will properly decrypt the password before passing it to your Java implementation.
 3. `cdaMapping`<br>Defines an ext-mapping for this particular variable that will be stored in a generated VARA object
 that is part of the generated action pack.
+
 Input parameters can be initialized. The assigned values will be displayed as default values in the generated prompts.
 
 ## Supported data types
