@@ -57,6 +57,7 @@ Use the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-s
 2. `password`<br>Ensures that this field will be mapped to a password prompt in the Automation Engine. Furthermore the generated script will properly decrypt the password before passing it to your Java implementation.
 3. `cdaMapping`<br>Defines an ext-mapping for this particular variable that will be stored in a generated VARA object
 that is part of the generated action pack.
+Input parameters can be initialized. The assigned values will be displayed as default values in the generated prompts.
 
 ## Supported data types
 The SDK supports input- and output parameters of all primitive types, their wrapper classes, String, LocalDate, LocalTime, LocalDateTime and enumerations.
@@ -73,6 +74,26 @@ The SDK supports input- and output parameters of all primitive types, their wrap
 | `LocalDateTime`                                      | Time/Date    |                                           |
 | `enum`                                               | Combobox     |                                           |
 
+## Support of enums
+Input fields of the type enum are assigned to a VARA object that fills in the options that are displayed by a combo box in the generated PromptSet. Per default the key/value pairs in the generated VARA object will be equal to the name of the defined enum constants. The annotation [@EnumValue](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/EnumValue.java) to specify a different name that is saved in the value column of the corresponding entry of the generated VARA object. As a result, this value is displayed in the generated combo box.
+```java
+@Action(
+    name = "HALLO_ACTION", 
+    title = "Say Hallo action",
+)
+public class CustomAction extends BaseAction {
+
+    enum Gender {
+        @EnumValue("Male") M,
+        @EnumValue("Female") F,
+        @EnumValue("Unspecified") X
+    }
+
+    @ActionInputParam
+    Gender gender;
+    ...
+}
+```
 ## Support of custom data types
 Although it’s recommended to use the supported data types it’s not necessarily a limitation. In case you want to use a custom type you may create an adapter that converts the custom data type into a String and vice versa. In this example we defined an input parameter of type `User`:
 ```java
