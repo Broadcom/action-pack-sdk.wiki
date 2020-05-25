@@ -207,9 +207,10 @@ public class CustomAction extends BaseAction {
     }
 }
 ```
+In the previous example the default name "PCK.CUSTOM_SIMPLE.PRV.PROMPTSET.CUSTOMACTION" of the generated PromptSet object will overridden by "PCK.CUSTOM_SIMPLE.PRV.PROMPTSET.GREETING" according to the used [@PromptSet](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/PromptSet.java) annotation.
 
 # Implement a PromptSet
-
+If you implement actions that require a lot of input parameters, it can be helpful to structure these input parameters better. This helps users of your actions navigate through the various input parameters and helps you avoid redundancies in your code. Create a class that implements the [IPromptSet](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/IPromptSet.java) interface or extends the [BasePromptSet](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/BaseActionPack.java) class in order to create a reusable collection of input parameters that will be mapped to a shared PromptSet object:
 ```java
 @PromptSet(name = "CONNECTION", title = "Connection details")
 public class ConnectionDetails extends BasePromptSet {
@@ -221,7 +222,7 @@ public class ConnectionDetails extends BasePromptSet {
     String password;
 }
 ```
-tbd
+Now simply reference the created PromptSet class in your actions! The Action Pack Development Kit will automatically inject the input parameters defined in your PromptSet implementation into the appropriate actions and link the generated shared PromptSet object to your action.
 
 ```java
 @Action(
