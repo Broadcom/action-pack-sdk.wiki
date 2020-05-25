@@ -152,6 +152,7 @@ public class CustomAction extends BaseCustomAction {
 }
 ```
 Please note that your project's pom needs to be adjusuted in case your project contains multiple action packs. The `exec-maven-plugin` will require an additional argument that specifies the action pack that should be exported when building the project with Maven.
+
 ## Leveraging inheritance
 Many of your actions may have several input parameters in common. Instead of defining the same input parameters over and over again you can create an abstract class that defines these parameters and use this class as the new base class for your action implementations.
 ```java
@@ -179,3 +180,27 @@ public class CustomAction extends BaseCustomAction {
 }
 ```
 The generated action refers to a shared PromptSet that was generated for the input parameter that was defined in the new base class `BaseCustomAction`. Every action that `BaseCustomAction` extends refers to this shared PromptSet in the generated action package.
+
+## Dealing with PromptSets
+Fields that are marked as input parameters using the annotation [@ActionInputParam](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/ActionInputParam.java) will be mapped to a PromptSet by APDK. For example all input parameters defined in a class that represents your action will be mapped to a single PromptSet object that will be attached to the generated action. This works out of the box as well as the generation of a shared PromptSet based on input parameters defined in an abstract base class (as explained in the previous section).
+
+### Defining the name and title of the generated PromptSet
+In case you want to override the default name and/or title of a generated PromtpSet you can do this by using the annotation [@PromptSet](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/annotations/PromptSet.java). This annotation can be applied to all classes that implement the [IAction](https://github.com/Broadcom/action-pack-sdk/blob/master/src/main/java/com/broadcom/apdk/api/IAction.java) interface and define input parameters that will result in the generation of a PromptSet.
+
+```java
+@Action(
+    name = "HALLO_ACTION", 
+    title = "Say Hallo action",
+)
+@PromptSet(name = "GREETING", title = "Greeting")
+public class CustomAction extends BaseCustomAction {
+ 
+    @ActionOutputParam
+    String greeting;
+  
+    @Override
+    public void run() {
+        greeting = yourname != null ? "Hallo " + yourname : "What's your name?";
+    }
+}
+```
